@@ -1,7 +1,7 @@
 {
-    "versionCode": 341,
-    "versionName": "0.29.25",
-    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.25.apk",
-    "sha256": "712064ba6e369a20e669b508b2c8cd9207b18738de346f09b75ea709b028c08e",
-    "notes": "• 홈 개선\n• 계정 잠금 및 비공개 설정 개선"
+    "versionCode": 342,
+    "versionName": "0.29.26",
+    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.26.apk",
+    "sha256": "06ac4ade2e4e552b328b14275fcda6447576ecd15f1d29632bc1c863647b0ba4",
+    "notes": "• 공개 범위 표시 개선\n• 앱 최적화"
 }
