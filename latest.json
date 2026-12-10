@@ -1,7 +1,7 @@
 {
-    "versionCode": 340,
-    "versionName": "0.29.24",
-    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.24.apk",
-    "sha256": "9fa9535dd5265002e87e45b7e7a46d6f0393a82d0dbb8b819df8ed2a67e642b2",
-    "notes": "• 로그인 중 서버 연결 실패 안내 및 재시도 추가\n• 계정 전환 중 API 요청의 서버·인증 정보 혼선 방지\n• 기존 홈·DM·알림·계정 설정 유지"
+    "versionCode": 341,
+    "versionName": "0.29.25",
+    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.25.apk",
+    "sha256": "712064ba6e369a20e669b508b2c8cd9207b18738de346f09b75ea709b028c08e",
+    "notes": "• 홈 개선\n• 계정 잠금 및 비공개 설정 개선"
 }
