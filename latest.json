@@ -1,7 +1,7 @@
 {
-    "versionCode": 342,
-    "versionName": "0.29.26",
-    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.26.apk",
-    "sha256": "06ac4ade2e4e552b328b14275fcda6447576ecd15f1d29632bc1c863647b0ba4",
-    "notes": "• 공개 범위 표시 개선\n• 앱 최적화"
+    "versionCode": 343,
+    "versionName": "0.29.27",
+    "apkUrl": "https://raw.githubusercontent.com/cptu527/lenton-updates/main/Lenton-v0.29.27.apk",
+    "sha256": "14d947abebd0340b856182074c4c90a0f3a030e6d3412b6ecdb6e5237dbf3263",
+    "notes": "• 홈 리스트 표시 복구\n• 리스트 멤버 추가 및 검색 개선"
 }
