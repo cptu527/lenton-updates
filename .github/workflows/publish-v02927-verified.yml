@@ -1,0 +1,52 @@
+name: Publish exact verified Lenton v0.29.27
+on:
+  push:
+    branches: [publish/v02927-verified]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconstruct exact verified APK
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,hashlib
+          from pathlib import Path
+          parts=sorted(Path("release-staging/v02927").glob("part-*.b64"))
+          assert len(parts)==16
+          apk=base64.b64decode("".join(p.read_text().strip() for p in parts),validate=True)
+          assert len(apk)==3667996
+          assert hashlib.sha256(apk).hexdigest()=="14d947abebd0340b856182074c4c90a0f3a030e6d3412b6ecdb6e5237dbf3263"
+          Path("/tmp/Lenton-v0.29.27.apk").write_bytes(apk)
+          PY
+      - name: Publish APK and metadata atomically on main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git switch -C main origin/main
+          python3 - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          name="Lenton-v0.29.27.apk"
+          sha="14d947abebd0340b856182074c4c90a0f3a030e6d3412b6ecdb6e5237dbf3263"
+          old=json.loads(Path("latest.json").read_text())
+          assert old["versionCode"] in (342,343)
+          if old["versionCode"]==343: assert old["sha256"]==sha
+          if Path(name).exists(): assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==sha
+          shutil.copyfile("/tmp/"+name,name)
+          assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==sha
+          new={"versionCode":343,"versionName":"0.29.27","apkUrl":"https://raw.githubusercontent.com/cptu527/lenton-updates/main/"+name,"sha256":sha,"notes":"• 홈 리스트 표시 복구\n• 리스트 멤버 추가 및 검색 개선"}
+          Path("latest.json").write_text(json.dumps(new,ensure_ascii=False,indent=4)+"\n",encoding="utf-8")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898286+github-actions[bot]@users.noreply.github.com'
+          git add -- Lenton-v0.29.27.apk latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified Lenton v0.29.27'
+            git push origin HEAD:main
+          fi
